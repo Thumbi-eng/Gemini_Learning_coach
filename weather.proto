@@ -1,0 +1,32 @@
+syntax = "proto3";
+package weather;
+// This option defines where the generated Go files will live
+option go_package = "./pb";
+//The request message: what we send to the server
+message WeatherRequest{
+  string city = 1;
+}
+
+
+// The response message: what we get back
+message WeatherResponse{
+  float temperature=1;
+  string conditions=2;
+}
+ // Get alert message:
+message GetAlertsRequest{};
+//alert response
+message GetAlertsResponse{
+  repeated string alerts=1;
+}
+//The service : defines the remote functions (RPCs)
+service WeatherService{
+  rpc GetWeather(WeatherRequest) returns (WeatherResponse);
+
+  //return the list of alert strings array
+  rpc GetAlerts(GetAlertsRequest) returns (GetAlertsResponse);
+
+  //streaming weather updates
+  rpc StreamWeather(WeatherRequest) returns (stream WeatherResponse);
+
+}
